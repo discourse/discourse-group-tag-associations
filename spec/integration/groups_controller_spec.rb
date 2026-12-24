@@ -147,7 +147,7 @@ describe GroupsController do
     before { GroupUser.where(group: owned_group, user: group_owner).update_all(owner: true) }
 
     context "when a group owner tries to associate a tag" do
-      it "should NOT allow associating hidden tags" do
+      it "does not allow associating hidden tags" do
         sign_in(group_owner)
 
         put "/groups/#{owned_group.id}.json",
@@ -165,7 +165,7 @@ describe GroupsController do
         expect(associated_tag_ids).not_to include(hidden_tag.id)
       end
 
-      it "should allow associating public tags" do
+      it "allows associating public tags" do
         sign_in(group_owner)
 
         put "/groups/#{owned_group.id}.json",
@@ -186,7 +186,7 @@ describe GroupsController do
     end
 
     context "when a user tries to discover topics via hidden tag association" do
-      it "should NOT expose topics tagged with hidden tags (information disclosure test)" do
+      it "does not expose topics tagged with hidden tags (information disclosure test)" do
         sign_in(group_owner)
 
         GroupTagAssociation.create!(group: owned_group, tag: hidden_tag)
@@ -199,7 +199,7 @@ describe GroupsController do
         expect(topic_ids).not_to include(public_topic_with_hidden_tag.id)
       end
 
-      it "should expose topics tagged with public tags" do
+      it "exposes topics tagged with public tags" do
         sign_in(group_owner)
 
         GroupTagAssociation.create!(group: owned_group, tag: public_tag)
@@ -215,7 +215,7 @@ describe GroupsController do
     end
 
     context "when viewing group details" do
-      it "should NOT expose hidden tag names to unauthorized users" do
+      it "does not expose hidden tag names to unauthorized users" do
         sign_in(group_owner)
 
         GroupTagAssociation.create!(group: owned_group, tag: public_tag)
@@ -230,7 +230,7 @@ describe GroupsController do
         expect(associated_tags).to include(public_tag.name)
       end
 
-      it "should expose all associated tags (including hidden) to admins" do
+      it "exposes all associated tags (including hidden) to admins" do
         sign_in(admin)
 
         GroupTagAssociation.create!(group: owned_group, tag: public_tag)

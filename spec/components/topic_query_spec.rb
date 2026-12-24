@@ -30,13 +30,13 @@ describe TopicQuery do
     let!(:topic5) { Fabricate(:topic, user: user, visible: false) }
     let!(:topic6) { Fabricate(:topic, user: user2) }
 
-    it "should return the right lists for anon user" do
+    it "returns the right lists for anon user" do
       topics = TopicQuery.new.list_group_topics(group).topics
 
       expect(topics).to contain_exactly(topic1, topic2, topic6)
     end
 
-    it "should retun the right list for users in the same group" do
+    it "retuns the right list for users in the same group" do
       topics = TopicQuery.new(user).list_group_topics(group).topics
 
       expect(topics).to contain_exactly(topic1, topic2, topic3, topic6)
@@ -46,7 +46,7 @@ describe TopicQuery do
       expect(topics).to contain_exactly(topic1, topic2, topic3, topic6)
     end
 
-    it "should return the right list for user not in the group" do
+    it "returns the right list for user not in the group" do
       topics = TopicQuery.new(user3).list_group_topics(group).topics
 
       expect(topics).to contain_exactly(topic1, topic2, topic6)
@@ -60,14 +60,14 @@ describe TopicQuery do
     fab!(:tag1_topic) { Fabricate(:topic, tags: [tag1]) }
     fab!(:tag2_topic) { Fabricate(:topic, tags: [tag2]) }
 
-    it "should include topics with tags matching group associated tags" do
+    it "includes topics with tags matching group associated tags" do
       group.update(associated_tags: [tag1.name, tag2.name])
       topics = TopicQuery.new(user).list_group_topics(group).topics
 
       expect(topics).to contain_exactly(tag1_topic, tag2_topic)
     end
 
-    it "should be empty if group has an associated tag but no topics are tagged" do
+    it "is empty if group has an associated tag but no topics are tagged" do
       group.update(associated_tags: [tag_unused.name])
       topics = TopicQuery.new(user).list_group_topics(group).topics
 
